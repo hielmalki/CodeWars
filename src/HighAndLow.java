@@ -11,11 +11,14 @@ public class HighAndLow {
 
     public static String highAndLow(String numbers) {
         String [] conStrings = numbers.split(" ");
-        TreeSet<Integer> treeSet = new TreeSet<>();
+        int max = Integer.parseInt(conStrings[0]);
+        int min = max;
         for (String s: conStrings) {
-            treeSet.add(Integer.parseInt(s));
+            int num = Integer.parseInt(s);
+            if (num < min) min = num;
+            if (num > max) max = num;
         }
 
-        return treeSet.last() + " " + treeSet.first();
+        return max + " " + min;
     }
 }
